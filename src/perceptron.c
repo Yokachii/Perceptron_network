@@ -1,6 +1,7 @@
 #include "../include/perceptron.h"
 #include <stdlib.h>
 #include <math.h>
+#include "../include/visu.h"
 
 Reseau *new_network(int nb_couche_cache, int nb_neuronnes_ch, float taux, int dimE, int dimO){
     Reseau *res = malloc(sizeof(Reseau));
@@ -317,6 +318,7 @@ float train(Reseau *n, int nb_epoques, Dataset *d, Dataset *dt, int breakIfTrain
         }
 
         for(int j = 0; j < d->n; j++){
+            visu_image(n, d->data[j], i, j, d->n, acc);
             update(n, d->data[j]);
         }
     }

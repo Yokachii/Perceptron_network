@@ -2,6 +2,7 @@
 #include "../include/perceptron.h"
 #include <stdlib.h>
 #include <time.h>
+#include "../include/visu.h"
 
 int main(int argc, char *argv[]) {
 
@@ -23,7 +24,9 @@ int main(int argc, char *argv[]) {
     int NbCouches = (argc > 9) ? atoi(argv[9]) : 2;
     unsigned int seed = (argc > 10) ? (unsigned int)strtoul(argv[10], NULL, 10) : (unsigned int)time(NULL);
 
-    srand(seed);   // avant new_network, qui choisie les poids initiaux
+    int visu = (argc > 11) ? atoi(argv[11]) : 0;
+
+    srand(seed);
     if(HumanOutput==1) printf("Graine : %u\n", seed);
 
     Dataset *d = load_dataset(filepath);
@@ -46,6 +49,8 @@ int main(int argc, char *argv[]) {
     float accBefore=calc_acc(n,tt);
     if(HumanOutput==1) printf("\nAcc avant train : %f\n\n",accBefore);
 
+    if(visu) visu_activer();
+
     int epoquesMax;
     float maxAcc;
     int epoques = train(n,nb_epoques,tr,tt,StopWhenTrained,&epoquesMax,&maxAcc,HumanOutput);
@@ -64,6 +69,7 @@ int main(int argc, char *argv[]) {
     }
 
     free(matrix);
+    if(visu) visu_fin(n, tt, accAfter);
 
     if(isFreed==0){
         free_dataset(tt);
